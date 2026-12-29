@@ -1,11 +1,13 @@
 # SAT-nerve
 
-Open-source reproduction of OpsSatNet-base on OPSSAT-AD, followed by a hardware implementation and protection study for the SMACD 2027 Open-Source Design Challenge. **Current stage: verified data loading and preprocessing; no model has been trained.**
+Open-source reproduction of OpsSatNet-base on OPSSAT-AD, followed by a hardware implementation and protection study for the SMACD 2027 Open-Source Design Challenge. **Current stage: verified data loading and first model implementation; no model has been trained.**
 
 ## Repository map
 
 - `src/sat_nerve/dataset.py`: segment loader, 0/1 target, official split and sensor-type mapping.
 - `src/sat_nerve/preprocess.py`: sample-index interpolation to 256 positions and instance normalization.
+- `src/sat_nerve/model.py`: independent PyTorch implementation of OpsSatNet-base and tiny.
+- `docs/model_assumptions.md`: paper details, parameter accounting, and explicit assumptions.
 - `scripts/download_data.py`: public Zenodo v2 download with checksum verification.
 - `scripts/check_dataset.py`: check the split against the paper.
 - `tests/`: focused input-pipeline tests.
@@ -21,6 +23,8 @@ python scripts/download_data.py
 python scripts/check_dataset.py
 python -m unittest discover -s tests -v
 ```
+
+To run the model structural tests, install the `train` extra on a compatible Python environment (`python -m pip install -e ".[train]"`). PyTorch 2.5.1 is pinned to match the paper's stated version; install a matching GPU build using the PyTorch instructions on the training computer if needed. The local data tests run without PyTorch; model tests are skipped when it is absent.
 
 The `segments.csv` download is about 19 MB. Its Zenodo v2 MD5 is `72f109630abb933a386106897a631188`. Expected segment counts are 1,273 normal/321 anomalous in training and 416 normal/113 anomalous in test. The CSV's `anomaly` field is the binary target; `label` is a text field. Do not resplit the official test set.
 
