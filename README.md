@@ -75,3 +75,5 @@ The four recurring validation errors have been investigated. See [observations a
 [Controlled waveform probes](docs/feature_probe_report.md) identify sensitivity to the post-peak bump in recurring false alarm 1098.
 
 [Fitting-only bump study](docs/fitting_bump_report.md) compares local shape, physical rise time and raw amplitude across photodiode channels.
+
+[Generic auxiliary evidence detector](docs/auxiliary_evidence_report.md) uses waveform and timing features with fitting-only out-of-fold and channel-holdout checks.

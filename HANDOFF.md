@@ -53,3 +53,7 @@ python -m unittest discover -s tests -v
 4. Implement selective protection and internal self-check in RTL; compare unprotected, full TMR, selective, and selective+self-check circuits. Measure physical area, timing, energy and injected-fault detection. See `docs/SAT-nerve_Guard_Paper_Architecture_and_Proposed_Chip.pdf` for the architecture and decision gates.
 
 Primary paper: <https://www.mdpi.com/1424-8220/26/19/6126>. Dataset: <https://zenodo.org/records/15108715>. Contest: <https://smacd-conference.org/authors/open-source-design-challenge>.
+
+## Generic evidence experiment
+
+The 15-feature linear auxiliary detector has completed fitting-only internal evaluation. Five-fold F1 0.8828 and channel-holdout F1 0.8528. All ten tests passed. See docs/auxiliary_evidence_report.md. Combined CNN/verifier benefits require matched predictions from folds excluding each evaluated example. Generalization to external missions remains untested.
