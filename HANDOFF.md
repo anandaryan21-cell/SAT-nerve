@@ -1,6 +1,6 @@
 # SAT-nerve handoff
 
-Updated: 2026-12-30.
+Updated: 2026-12-31.
 
 ## Goal and current stage
 
@@ -15,7 +15,7 @@ Reproduce the published OpsSatNet-base anomaly detector on the official OPSSAT-A
 - All seven tests passed in the isolated benchmark environment, including the three PyTorch model tests and two ranking-metric tests.
 - `scripts/train_baseline.py` now runs the paper's five seeds for 60 epochs each with live progress and final-only test evaluation. Its one-epoch `--dry-run` passed on the real training partition (loss 0.55336, 12.8 seconds); no official test data was evaluated in that check. Synthetic final-evaluation data exercised the metrics and prediction export path. The later full run is complete.
 
-- A channel/label-stratified 2027-seed development split has been generated from only official training data: 1,275 fit (256 anomalies) and 319 validation (65 anomalies). `scripts/train_model_validation.py --dry-run` completed one CPU fit epoch, loss 0.58678, with no validation scoring or saved result. The full validation run has not started. See `docs/model_validation_protocol.md`.
+- A channel/label-stratified 2027-seed development split has been generated from only official training data: 1,275 fit (256 anomalies) and 319 validation (65 anomalies). `scripts/train_model_validation.py --dry-run` completed one CPU fit epoch, loss 0.58678, with no validation scoring or saved result. The five-seed validation run is complete. See [results](docs/validation_results.md). See `docs/model_validation_protocol.md`.
 
 ## Important decisions
 
@@ -48,8 +48,8 @@ python -m unittest discover -s tests -v
 ## Unresolved issues and exact next steps
 
 1. Keep the audited five-seed baseline and its assumptions frozen. If the authors provide code/configuration, check license and exact differences before attempting an unchanged-protocol rerun.
-2. On the training computer, regenerate the fixed split with `python scripts/make_model_validation_split.py`, then run `python -u scripts/train_model_validation.py --device cuda --threads 4`. Keep generated predictions and checkpoints in ignored `results/`.
-3. Audit the training-only validation results, then implement and ablate candidate calibration and compact evidence verification. A rule fitted on validation labels needs a separate calibration sub-split or out-of-fold evaluation. Compare false alarms at matched recall before choosing a compact quantized detector for hardware.
+2. Inspect the four recurring errors in docs/validation_results.md.
+3. Implement and ablate candidate calibration and compact evidence verification. A rule fitted on validation labels needs a separate calibration sub-split or out-of-fold evaluation. Compare false alarms at matched recall before choosing a compact quantized detector for hardware.
 4. Implement selective protection and internal self-check in RTL; compare unprotected, full TMR, selective, and selective+self-check circuits. Measure physical area, timing, energy and injected-fault detection. See `docs/SAT-nerve_Guard_Paper_Architecture_and_Proposed_Chip.pdf` for the architecture and decision gates.
 
 Primary paper: <https://www.mdpi.com/1424-8220/26/19/6126>. Dataset: <https://zenodo.org/records/15108715>. Contest: <https://smacd-conference.org/authors/open-source-design-challenge>.

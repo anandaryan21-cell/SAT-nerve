@@ -50,7 +50,7 @@ A supplied independent-review archive verified all five 60-epoch final checkpoin
 
 ## Model development validation
 
-The fixed training-only split contains **1,275 fit** and **319 validation** segments. The new validation runner passed its one-epoch CPU dry run; its full five-seed validation experiment has not yet been run. Run `python scripts/make_model_validation_split.py`, then `python -u scripts/train_model_validation.py --device cuda --threads 4` on a CUDA training computer. See `docs/model_validation_protocol.md` before comparing candidate alarm blocks. This experiment does not change the published-paper reproduction.
+The fixed training-only split contains **1,275 fit** and **319 validation** segments. The completed five-seed validation experiment averaged F1 0.9303. See [results](docs/validation_results.md). Run `python scripts/make_model_validation_split.py`, then `python -u scripts/train_model_validation.py --device cuda --threads 4` on a CUDA training computer. See `docs/model_validation_protocol.md` before comparing candidate alarm blocks. This experiment does not change the published-paper reproduction.
 
 ## Full baseline run
 
