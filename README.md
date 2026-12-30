@@ -69,3 +69,5 @@ The `segments.csv` download is about 19 MB. Its Zenodo v2 MD5 is `72f109630abb93
 Use the [OpsSatNet paper](https://www.mdpi.com/1424-8220/26/19/6126) and [OPSSAT-AD v2 dataset](https://zenodo.org/records/15108715). The paper does not link public model weights or code. Build and train OpsSatNet-base first, then evaluate the untouched official test set at the final epoch and threshold 0.5. Keep any assumptions visible. The normalization epsilon in `preprocess.py` is provisional because the published text does not state its numeric value; verify it with the authors' code if available.
 
 The complete project plan is in `../SMACD_2027_Satellite_Chip_Full_Project_Plan.pdf` when this repository is kept inside the existing `smacd` folder.
+
+The four recurring validation errors have been investigated. See [observations and plots](docs/error_investigation.md) and reproduce them with scripts/investigate_validation_errors.py.

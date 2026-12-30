@@ -48,7 +48,7 @@ python -m unittest discover -s tests -v
 ## Unresolved issues and exact next steps
 
 1. Keep the audited five-seed baseline and its assumptions frozen. If the authors provide code/configuration, check license and exact differences before attempting an unchanged-protocol rerun.
-2. Inspect the four recurring errors in docs/validation_results.md.
+2. The recurring-error investigation is complete. See docs/error_investigation.md and its plots. Next probe suspected local-shape features with controlled perturbations, then evaluate metadata features with fitting-only model selection.
 3. Implement and ablate candidate calibration and compact evidence verification. A rule fitted on validation labels needs a separate calibration sub-split or out-of-fold evaluation. Compare false alarms at matched recall before choosing a compact quantized detector for hardware.
 4. Implement selective protection and internal self-check in RTL; compare unprotected, full TMR, selective, and selective+self-check circuits. Measure physical area, timing, energy and injected-fault detection. See `docs/SAT-nerve_Guard_Paper_Architecture_and_Proposed_Chip.pdf` for the architecture and decision gates.
 
