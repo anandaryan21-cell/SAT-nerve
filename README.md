@@ -73,3 +73,5 @@ The complete project plan is in `../SMACD_2027_Satellite_Chip_Full_Project_Plan.
 The four recurring validation errors have been investigated. See [observations and plots](docs/error_investigation.md) and reproduce them with scripts/investigate_validation_errors.py.
 
 [Controlled waveform probes](docs/feature_probe_report.md) identify sensitivity to the post-peak bump in recurring false alarm 1098.
+
+[Fitting-only bump study](docs/fitting_bump_report.md) compares local shape, physical rise time and raw amplitude across photodiode channels.

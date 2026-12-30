@@ -1,0 +1,1042 @@
+[
+  {
+    "channel": "CADC0884",
+    "normal_count": 98,
+    "anomaly_count": 0,
+    "features": {
+      "postpeak_rebound_ratio": {
+        "0": {
+          "quartiles": [
+            0.0,
+            0.0,
+            0.006286801750844751
+          ],
+          "range": [
+            0.0,
+            0.03955073219619138
+          ]
+        },
+        "1": null,
+        "fitting_auc_higher_predicts_anomaly": null
+      },
+      "postpeak_rise_seconds": {
+        "0": {
+          "quartiles": [
+            0.0,
+            0.0,
+            5.0
+          ],
+          "range": [
+            0.0,
+            135.0
+          ]
+        },
+        "1": null,
+        "fitting_auc_higher_predicts_anomaly": null
+      },
+      "postpeak_rise_fraction": {
+        "0": {
+          "quartiles": [
+            0.0,
+            0.0,
+            0.01208751793400287
+          ],
+          "range": [
+            0.0,
+            0.23478260869565218
+          ]
+        },
+        "1": null,
+        "fitting_auc_higher_predicts_anomaly": null
+      },
+      "max_downstep_ratio": {
+        "0": {
+          "quartiles": [
+            0.04647941659872756,
+            0.054588581423176,
+            0.18003172529073935
+          ],
+          "range": [
+            0.03738982818340824,
+            0.3954493391366424
+          ]
+        },
+        "1": null,
+        "fitting_auc_higher_predicts_anomaly": null
+      },
+      "prepeak_downturn_ratio": {
+        "0": {
+          "quartiles": [
+            0.0,
+            0.0,
+            0.004690066531939346
+          ],
+          "range": [
+            0.0,
+            0.05188751292316816
+          ]
+        },
+        "1": null,
+        "fitting_auc_higher_predicts_anomaly": null
+      },
+      "duration_seconds": {
+        "0": {
+          "quartiles": [
+            100.0,
+            392.5,
+            475.0
+          ],
+          "range": [
+            80.0,
+            860.0
+          ]
+        },
+        "1": null,
+        "fitting_auc_higher_predicts_anomaly": null
+      },
+      "amplitude": {
+        "0": {
+          "quartiles": [
+            0.43862,
+            0.935127,
+            1.125386975
+          ],
+          "range": [
+            0.154289,
+            1.5708
+          ]
+        },
+        "1": null,
+        "fitting_auc_higher_predicts_anomaly": null
+      }
+    },
+    "label_0_rebound_above_2percent": 5,
+    "label_1_rebound_above_2percent": 0,
+    "rebound_fitting_auc": null
+  },
+  {
+    "channel": "CADC0886",
+    "normal_count": 4,
+    "anomaly_count": 1,
+    "features": {
+      "postpeak_rebound_ratio": {
+        "0": {
+          "quartiles": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "range": [
+            0.0,
+            0.0
+          ]
+        },
+        "1": {
+          "quartiles": [
+            0.23375562631096383,
+            0.23375562631096383,
+            0.23375562631096383
+          ],
+          "range": [
+            0.23375562631096383,
+            0.23375562631096383
+          ]
+        },
+        "fitting_auc_higher_predicts_anomaly": 1.0
+      },
+      "postpeak_rise_seconds": {
+        "0": {
+          "quartiles": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "range": [
+            0.0,
+            0.0
+          ]
+        },
+        "1": {
+          "quartiles": [
+            5.0,
+            5.0,
+            5.0
+          ],
+          "range": [
+            5.0,
+            5.0
+          ]
+        },
+        "fitting_auc_higher_predicts_anomaly": 1.0
+      },
+      "postpeak_rise_fraction": {
+        "0": {
+          "quartiles": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "range": [
+            0.0,
+            0.0
+          ]
+        },
+        "1": {
+          "quartiles": [
+            0.07142857142857142,
+            0.07142857142857142,
+            0.07142857142857142
+          ],
+          "range": [
+            0.07142857142857142,
+            0.07142857142857142
+          ]
+        },
+        "fitting_auc_higher_predicts_anomaly": 1.0
+      },
+      "max_downstep_ratio": {
+        "0": {
+          "quartiles": [
+            0.18713583315016052,
+            0.19168510713490766,
+            0.1923768458677509
+          ],
+          "range": [
+            0.17468208255291576,
+            0.1932579907092838
+          ]
+        },
+        "1": {
+          "quartiles": [
+            0.6317050516585352,
+            0.6317050516585352,
+            0.6317050516585352
+          ],
+          "range": [
+            0.6317050516585352,
+            0.6317050516585352
+          ]
+        },
+        "fitting_auc_higher_predicts_anomaly": 1.0
+      },
+      "prepeak_downturn_ratio": {
+        "0": {
+          "quartiles": [
+            0.0,
+            0.0,
+            0.0015895028773486794
+          ],
+          "range": [
+            0.0,
+            0.006358011509394718
+          ]
+        },
+        "1": {
+          "quartiles": [
+            0.03317735780466938,
+            0.03317735780466938,
+            0.03317735780466938
+          ],
+          "range": [
+            0.03317735780466938,
+            0.03317735780466938
+          ]
+        },
+        "fitting_auc_higher_predicts_anomaly": 1.0
+      },
+      "duration_seconds": {
+        "0": {
+          "quartiles": [
+            183.75,
+            185.0,
+            185.0
+          ],
+          "range": [
+            180.0,
+            185.0
+          ]
+        },
+        "1": {
+          "quartiles": [
+            195.0,
+            195.0,
+            195.0
+          ],
+          "range": [
+            195.0,
+            195.0
+          ]
+        },
+        "fitting_auc_higher_predicts_anomaly": 1.0
+      },
+      "amplitude": {
+        "0": {
+          "quartiles": [
+            0.536774,
+            0.6043655,
+            0.6743275
+          ],
+          "range": [
+            0.497063,
+            0.72115
+          ]
+        },
+        "1": {
+          "quartiles": [
+            0.27640446999999996,
+            0.27640446999999996,
+            0.27640446999999996
+          ],
+          "range": [
+            0.27640446999999996,
+            0.27640446999999996
+          ]
+        },
+        "fitting_auc_higher_predicts_anomaly": 0.0
+      }
+    },
+    "label_0_rebound_above_2percent": 0,
+    "label_1_rebound_above_2percent": 1,
+    "rebound_fitting_auc": 1.0
+  },
+  {
+    "channel": "CADC0888",
+    "normal_count": 112,
+    "anomaly_count": 38,
+    "features": {
+      "postpeak_rebound_ratio": {
+        "0": {
+          "quartiles": [
+            0.0,
+            0.0,
+            0.002456356952713755
+          ],
+          "range": [
+            0.0,
+            0.04941163445993697
+          ]
+        },
+        "1": {
+          "quartiles": [
+            0.020776193665397305,
+            0.21967523831109326,
+            0.39980662205804707
+          ],
+          "range": [
+            0.0,
+            0.7011555213334066
+          ]
+        },
+        "fitting_auc_higher_predicts_anomaly": 0.8701832706766918
+      },
+      "postpeak_rise_seconds": {
+        "0": {
+          "quartiles": [
+            0.0,
+            0.0,
+            5.0
+          ],
+          "range": [
+            0.0,
+            110.0
+          ]
+        },
+        "1": {
+          "quartiles": [
+            5.0,
+            5.0,
+            10.0
+          ],
+          "range": [
+            0.0,
+            80.0
+          ]
+        },
+        "fitting_auc_higher_predicts_anomaly": 0.730733082706767
+      },
+      "postpeak_rise_fraction": {
+        "0": {
+          "quartiles": [
+            0.0,
+            0.0,
+            0.012904858299595142
+          ],
+          "range": [
+            0.0,
+            0.37037037037037035
+          ]
+        },
+        "1": {
+          "quartiles": [
+            0.014492753623188406,
+            0.022399203583872575,
+            0.07974137931034482
+          ],
+          "range": [
+            0.0,
+            0.4166666666666667
+          ]
+        },
+        "fitting_auc_higher_predicts_anomaly": 0.7437734962406015
+      },
+      "max_downstep_ratio": {
+        "0": {
+          "quartiles": [
+            0.09668344225745247,
+            0.11803216192946171,
+            0.1612518240147774
+          ],
+          "range": [
+            0.04988070792998922,
+            0.39513963545245123
+          ]
+        },
+        "1": {
+          "quartiles": [
+            0.2129981050700968,
+            0.5023835963791315,
+            0.6305040699418614
+          ],
+          "range": [
+            0.09640917715122392,
+            0.7914793194599218
+          ]
+        },
+        "fitting_auc_higher_predicts_anomaly": 0.8921522556390977
+      },
+      "prepeak_downturn_ratio": {
+        "0": {
+          "quartiles": [
+            0.0,
+            0.0,
+            0.0026051771439834625
+          ],
+          "range": [
+            0.0,
+            0.05612366339171023
+          ]
+        },
+        "1": {
+          "quartiles": [
+            0.0,
+            0.007320907622428114,
+            0.09598687198701086
+          ],
+          "range": [
+            0.0,
+            0.7550079777829526
+          ]
+        },
+        "fitting_auc_higher_predicts_anomaly": 0.740953947368421
+      },
+      "duration_seconds": {
+        "0": {
+          "quartiles": [
+            158.75,
+            242.5,
+            320.0
+          ],
+          "range": [
+            35.0,
+            480.0
+          ]
+        },
+        "1": {
+          "quartiles": [
+            177.5,
+            260.0,
+            312.5
+          ],
+          "range": [
+            60.0,
+            415.0
+          ]
+        },
+        "fitting_auc_higher_predicts_anomaly": 0.5220864661654135
+      },
+      "amplitude": {
+        "0": {
+          "quartiles": [
+            0.43759099999999995,
+            0.88893,
+            1.00447
+          ],
+          "range": [
+            0.113359,
+            1.21047
+          ]
+        },
+        "1": {
+          "quartiles": [
+            0.44521,
+            0.5779799999999999,
+            0.77982225
+          ],
+          "range": [
+            0.0617392,
+            1.15604
+          ]
+        },
+        "fitting_auc_higher_predicts_anomaly": 0.31802161654135336
+      }
+    },
+    "label_0_rebound_above_2percent": 10,
+    "label_1_rebound_above_2percent": 28,
+    "rebound_fitting_auc": 0.8701832706766918
+  },
+  {
+    "channel": "CADC0890",
+    "normal_count": 2,
+    "anomaly_count": 7,
+    "features": {
+      "postpeak_rebound_ratio": {
+        "0": {
+          "quartiles": [
+            0.0023229886952221474,
+            0.004645977390444295,
+            0.006968966085666443
+          ],
+          "range": [
+            0.0,
+            0.00929195478088859
+          ]
+        },
+        "1": {
+          "quartiles": [
+            0.0076224962325664915,
+            0.29789674494046525,
+            0.6835449390249971
+          ],
+          "range": [
+            0.0,
+            0.9700252409955117
+          ]
+        },
+        "fitting_auc_higher_predicts_anomaly": 0.75
+      },
+      "postpeak_rise_seconds": {
+        "0": {
+          "quartiles": [
+            1.25,
+            2.5,
+            3.75
+          ],
+          "range": [
+            0.0,
+            5.0
+          ]
+        },
+        "1": {
+          "quartiles": [
+            5.0,
+            15.0,
+            15.0
+          ],
+          "range": [
+            0.0,
+            20.0
+          ]
+        },
+        "fitting_auc_higher_predicts_anomaly": 0.8214285714285714
+      },
+      "postpeak_rise_fraction": {
+        "0": {
+          "quartiles": [
+            0.005319148936170213,
+            0.010638297872340425,
+            0.015957446808510637
+          ],
+          "range": [
+            0.0,
+            0.02127659574468085
+          ]
+        },
+        "1": {
+          "quartiles": [
+            0.041666666666666664,
+            0.06382978723404255,
+            0.08131868131868132
+          ],
+          "range": [
+            0.0,
+            0.10256410256410256
+          ]
+        },
+        "fitting_auc_higher_predicts_anomaly": 0.8928571428571429
+      },
+      "max_downstep_ratio": {
+        "0": {
+          "quartiles": [
+            0.11173688039141912,
+            0.12228688924780037,
+            0.13283689810418164
+          ],
+          "range": [
+            0.10118687153503786,
+            0.1433869069605629
+          ]
+        },
+        "1": {
+          "quartiles": [
+            0.5832346491044993,
+            0.9363469765032644,
+            0.9927537893839187
+          ],
+          "range": [
+            0.31201983916605225,
+            1.0
+          ]
+        },
+        "fitting_auc_higher_predicts_anomaly": 1.0
+      },
+      "prepeak_downturn_ratio": {
+        "0": {
+          "quartiles": [
+            0.036455127072707344,
+            0.03686198109555393,
+            0.03726883511840052
+          ],
+          "range": [
+            0.03604827304986075,
+            0.03767568914124711
+          ]
+        },
+        "1": {
+          "quartiles": [
+            0.0,
+            0.0020608986094862156,
+            0.36686311455474807
+          ],
+          "range": [
+            0.0,
+            0.7893074859396212
+          ]
+        },
+        "fitting_auc_higher_predicts_anomaly": 0.42857142857142855
+      },
+      "duration_seconds": {
+        "0": {
+          "quartiles": [
+            235.0,
+            235.0,
+            235.0
+          ],
+          "range": [
+            235.0,
+            235.0
+          ]
+        },
+        "1": {
+          "quartiles": [
+            170.0,
+            180.0,
+            195.0
+          ],
+          "range": [
+            90.0,
+            237.0
+          ]
+        },
+        "fitting_auc_higher_predicts_anomaly": 0.14285714285714285
+      },
+      "amplitude": {
+        "0": {
+          "quartiles": [
+            1.15549,
+            1.1583700000000001,
+            1.1612500000000001
+          ],
+          "range": [
+            1.15261,
+            1.16413
+          ]
+        },
+        "1": {
+          "quartiles": [
+            0.719499,
+            0.771079,
+            0.899214
+          ],
+          "range": [
+            0.6048571,
+            1.11973
+          ]
+        },
+        "fitting_auc_higher_predicts_anomaly": 0.0
+      }
+    },
+    "label_0_rebound_above_2percent": 0,
+    "label_1_rebound_above_2percent": 4,
+    "rebound_fitting_auc": 0.75
+  },
+  {
+    "channel": "CADC0892",
+    "normal_count": 105,
+    "anomaly_count": 22,
+    "features": {
+      "postpeak_rebound_ratio": {
+        "0": {
+          "quartiles": [
+            0.006466544642019611,
+            0.012272709641058635,
+            0.02039317651223356
+          ],
+          "range": [
+            0.0,
+            0.10654995406672736
+          ]
+        },
+        "1": {
+          "quartiles": [
+            0.07042535234662567,
+            0.11031486524804865,
+            0.13596507111161715
+          ],
+          "range": [
+            0.006304575949194779,
+            0.5166704322813217
+          ]
+        },
+        "fitting_auc_higher_predicts_anomaly": 0.9051948051948052
+      },
+      "postpeak_rise_seconds": {
+        "0": {
+          "quartiles": [
+            1.0,
+            2.0,
+            4.0
+          ],
+          "range": [
+            0.0,
+            57.0
+          ]
+        },
+        "1": {
+          "quartiles": [
+            1.0,
+            5.0,
+            27.0
+          ],
+          "range": [
+            1.0,
+            75.0
+          ]
+        },
+        "fitting_auc_higher_predicts_anomaly": 0.6571428571428571
+      },
+      "postpeak_rise_fraction": {
+        "0": {
+          "quartiles": [
+            0.004149377593360996,
+            0.006666666666666667,
+            0.015151515151515152
+          ],
+          "range": [
+            0.0,
+            0.285
+          ]
+        },
+        "1": {
+          "quartiles": [
+            0.007692307692307693,
+            0.019944029850746267,
+            0.11098803721754541
+          ],
+          "range": [
+            0.0028735632183908046,
+            0.4657534246575342
+          ]
+        },
+        "fitting_auc_higher_predicts_anomaly": 0.712987012987013
+      },
+      "max_downstep_ratio": {
+        "0": {
+          "quartiles": [
+            0.03677166496076424,
+            0.04833826849666944,
+            0.06938894530634115
+          ],
+          "range": [
+            0.024232649047506327,
+            0.26101703719094116
+          ]
+        },
+        "1": {
+          "quartiles": [
+            0.07430493621883126,
+            0.12485229180217053,
+            0.23185324698842874
+          ],
+          "range": [
+            0.04093436702265778,
+            0.43706327008493
+          ]
+        },
+        "fitting_auc_higher_predicts_anomaly": 0.8493506493506493
+      },
+      "prepeak_downturn_ratio": {
+        "0": {
+          "quartiles": [
+            0.01439553923011617,
+            0.03232624082941789,
+            0.05179650937077377
+          ],
+          "range": [
+            0.0,
+            0.12511210844577808
+          ]
+        },
+        "1": {
+          "quartiles": [
+            0.04403061135852868,
+            0.07571498458012002,
+            0.1532590304152546
+          ],
+          "range": [
+            0.0,
+            0.6075893689349875
+          ]
+        },
+        "fitting_auc_higher_predicts_anomaly": 0.787012987012987
+      },
+      "duration_seconds": {
+        "0": {
+          "quartiles": [
+            203.0,
+            242.0,
+            292.0
+          ],
+          "range": [
+            148.0,
+            469.0
+          ]
+        },
+        "1": {
+          "quartiles": [
+            149.75,
+            186.5,
+            281.5
+          ],
+          "range": [
+            122.0,
+            400.0
+          ]
+        },
+        "fitting_auc_higher_predicts_anomaly": 0.3393939393939394
+      },
+      "amplitude": {
+        "0": {
+          "quartiles": [
+            0.758598,
+            0.97011,
+            1.1327
+          ],
+          "range": [
+            0.134764,
+            1.5708
+          ]
+        },
+        "1": {
+          "quartiles": [
+            0.162615,
+            0.20018249999999999,
+            0.56417225
+          ],
+          "range": [
+            0.0510776,
+            1.05648
+          ]
+        },
+        "fitting_auc_higher_predicts_anomaly": 0.09393939393939393
+      }
+    },
+    "label_0_rebound_above_2percent": 27,
+    "label_1_rebound_above_2percent": 19,
+    "rebound_fitting_auc": 0.9051948051948052
+  },
+  {
+    "channel": "CADC0894",
+    "normal_count": 76,
+    "anomaly_count": 13,
+    "features": {
+      "postpeak_rebound_ratio": {
+        "0": {
+          "quartiles": [
+            0.0,
+            0.012925529259238643,
+            0.03263361326447875
+          ],
+          "range": [
+            0.0,
+            0.42859382772118776
+          ]
+        },
+        "1": {
+          "quartiles": [
+            0.020607040215878114,
+            0.049170562462653084,
+            0.1745783383558372
+          ],
+          "range": [
+            0.0,
+            0.8946625382065093
+          ]
+        },
+        "fitting_auc_higher_predicts_anomaly": 0.763663967611336
+      },
+      "postpeak_rise_seconds": {
+        "0": {
+          "quartiles": [
+            0.0,
+            2.0,
+            5.0
+          ],
+          "range": [
+            0.0,
+            55.0
+          ]
+        },
+        "1": {
+          "quartiles": [
+            3.0,
+            9.0,
+            21.0
+          ],
+          "range": [
+            0.0,
+            48.0
+          ]
+        },
+        "fitting_auc_higher_predicts_anomaly": 0.694838056680162
+      },
+      "postpeak_rise_fraction": {
+        "0": {
+          "quartiles": [
+            0.0,
+            0.003888555572221389,
+            0.023809523809523808
+          ],
+          "range": [
+            0.0,
+            0.2682926829268293
+          ]
+        },
+        "1": {
+          "quartiles": [
+            0.0071090047393364926,
+            0.022727272727272728,
+            0.04251012145748988
+          ],
+          "range": [
+            0.0,
+            0.0900562851782364
+          ]
+        },
+        "fitting_auc_higher_predicts_anomaly": 0.6751012145748988
+      },
+      "max_downstep_ratio": {
+        "0": {
+          "quartiles": [
+            0.08619268515362696,
+            0.12634899711253558,
+            0.17443900323127787
+          ],
+          "range": [
+            0.015339970263463535,
+            0.5000044155401783
+          ]
+        },
+        "1": {
+          "quartiles": [
+            0.11930015468182313,
+            0.17486241049694837,
+            0.24041516017406217
+          ],
+          "range": [
+            0.04121384645980947,
+            0.7367011479375952
+          ]
+        },
+        "fitting_auc_higher_predicts_anomaly": 0.6619433198380567
+      },
+      "prepeak_downturn_ratio": {
+        "0": {
+          "quartiles": [
+            0.0,
+            0.009815887821156378,
+            0.041121680816653544
+          ],
+          "range": [
+            0.0,
+            0.3333411130945998
+          ]
+        },
+        "1": {
+          "quartiles": [
+            0.030575159893423416,
+            0.049170562462653084,
+            0.15458331546047632
+          ],
+          "range": [
+            0.0,
+            0.4626996996443642
+          ]
+        },
+        "fitting_auc_higher_predicts_anomaly": 0.7940283400809717
+      },
+      "duration_seconds": {
+        "0": {
+          "quartiles": [
+            215.0,
+            247.5,
+            452.0
+          ],
+          "range": [
+            175.0,
+            826.0
+          ]
+        },
+        "1": {
+          "quartiles": [
+            354.0,
+            422.0,
+            435.0
+          ],
+          "range": [
+            225.0,
+            533.0
+          ]
+        },
+        "fitting_auc_higher_predicts_anomaly": 0.6700404858299596
+      },
+      "amplitude": {
+        "0": {
+          "quartiles": [
+            0.347998,
+            0.5818575,
+            0.71624725
+          ],
+          "range": [
+            0.0158531,
+            1.28371
+          ]
+        },
+        "1": {
+          "quartiles": [
+            0.113855,
+            0.177957,
+            0.378891
+          ],
+          "range": [
+            0.0502205,
+            1.00251
+          ]
+        },
+        "fitting_auc_higher_predicts_anomaly": 0.3006072874493927
+      }
+    },
+    "label_0_rebound_above_2percent": 30,
+    "label_1_rebound_above_2percent": 11,
+    "rebound_fitting_auc": 0.763663967611336
+  }
+]
