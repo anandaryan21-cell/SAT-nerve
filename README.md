@@ -8,6 +8,9 @@ Open-source reproduction of OpsSatNet-base on OPSSAT-AD, followed by a hardware 
 - `src/sat_nerve/preprocess.py`: sample-index interpolation to 256 positions and instance normalization.
 - `src/sat_nerve/model.py`: independent PyTorch implementation of OpsSatNet-base and tiny.
 - `docs/model_assumptions.md`: paper details, parameter accounting, and explicit assumptions.
+- `docs/model_validation_protocol.md`: fixed training-only split, run commands, and improvement-evaluation rules.
+- `src/sat_nerve/validation.py`: deterministic channel/label-stratified split.
+- `scripts/make_model_validation_split.py` and `scripts/train_model_validation.py`: generate the split and train the unchanged model for development validation.
 - `docs/SAT-nerve_Guard_Paper_Architecture_and_Proposed_Chip.pdf`: published block diagram, proposed circuit, and next-step decision gates.
 - `docs/generate_guard_diagram.py`: editable ReportLab source for the diagram PDF.
 - `scripts/download_data.py`: public Zenodo v2 download with checksum verification.
@@ -44,6 +47,10 @@ The smoke check verifies the source checksum and official split, preprocesses th
 ## Audited baseline status
 
 A supplied independent-review archive verified all five 60-epoch final checkpoints, 300 epoch logs, exact saved prediction reproduction, and recomputed metrics. Our mean F1 was **0.949464** (sample SD 0.009920), precision **0.952172**, recall **0.946903**, MCC **0.935828**, and ROC AUC **0.989717**. The paper reports F1 **0.960**, precision **0.978**, recall **0.943**, MCC **0.950**, and ROC AUC **0.989**. This establishes a complete independent run, not exact equivalence to the authors' unpublished implementation. The original run's terminal exit code was unavailable; artifact checks support completion. The next experiment must use a validation partition derived only from official training data, keeping the official test split out of model and threshold selection.
+
+## Model development validation
+
+The fixed training-only split contains **1,275 fit** and **319 validation** segments. The new validation runner passed its one-epoch CPU dry run; its full five-seed validation experiment has not yet been run. Run `python scripts/make_model_validation_split.py`, then `python -u scripts/train_model_validation.py --device cuda --threads 4` on a CUDA training computer. See `docs/model_validation_protocol.md` before comparing candidate alarm blocks. This experiment does not change the published-paper reproduction.
 
 ## Full baseline run
 
