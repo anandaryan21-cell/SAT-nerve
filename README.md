@@ -71,3 +71,5 @@ Use the [OpsSatNet paper](https://www.mdpi.com/1424-8220/26/19/6126) and [OPSSAT
 The complete project plan is in `../SMACD_2027_Satellite_Chip_Full_Project_Plan.pdf` when this repository is kept inside the existing `smacd` folder.
 
 The four recurring validation errors have been investigated. See [observations and plots](docs/error_investigation.md) and reproduce them with scripts/investigate_validation_errors.py.
+
+[Controlled waveform probes](docs/feature_probe_report.md) identify sensitivity to the post-peak bump in recurring false alarm 1098.
