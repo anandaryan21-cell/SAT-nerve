@@ -4,15 +4,15 @@ Updated: 2026-12-30.
 
 ## Goal and current stage
 
-Reproduce the published OpsSatNet-base anomaly detector on the official OPSSAT-AD v2 split, then test an alarm-quality improvement and build an open-source satellite telemetry monitoring chip. Later hardware comparisons will include unprotected, full TMR, selective protection, and selective protection with internal self-check. No model has been trained and no hardware has been built yet.
+Reproduce the published OpsSatNet-base anomaly detector on the official OPSSAT-AD v2 split, then test an alarm-quality improvement and build an open-source satellite telemetry monitoring chip. Later hardware comparisons will include unprotected, full TMR, selective protection, and selective protection with internal self-check. A two-step smoke run and two timed training epochs completed on CPU; their weights were discarded. No 60-epoch paper run or hardware build has been completed.
 
 ## What is complete
 
 - The official `segments.csv` was previously audited: 2,123 segments across nine channels; training 1,273 normal and 321 anomalous; test 416 normal and 113 anomalous. Its MD5 is `72f109630abb933a386106897a631188`. `anomaly`, not the text `label`, is the binary target.
 - `src/sat_nerve/dataset.py` reads the official split and sensor type; `preprocess.py` resamples to 256 positions and normalizes each segment. `scripts/download_data.py` and `scripts/check_dataset.py` make the input check repeatable. The raw CSV stays out of Git.
 - `src/sat_nerve/model.py` independently implements the paper's base and tiny architectures. The base has 257,746 trainable parameters and tiny has 16,298 by independent formula. `docs/model_assumptions.md` records what is directly specified and what had to be inferred.
-- `scripts/smoke_train.py` now prepares the verified official training data and checks two real-data optimizer steps. It has not been run because this computer lacks PyTorch. Its NumPy-only data preparation was checked on the downloaded CSV.
-- `tests/test_dataset.py` passed two tests on this computer. The three model tests in `tests/test_model.py` are present but skipped here because PyTorch is not installed. Thus the actual PyTorch parameter count, forward pass, and backward pass remain unverified until run on the training computer.
+- `scripts/smoke_train.py` prepares the verified official training data and checks two real-data optimizer steps. It passed on this computer with CPU-only PyTorch 2.5.1 and NumPy 1.26.4. Its batch losses were 1.071672 and 1.074667; the initial model weight changed.
+- All five tests passed in the isolated benchmark environment, including the three PyTorch model tests (parameter totals, forward/attention shapes, and backward gradients).
 
 ## Important decisions
 
@@ -30,7 +30,7 @@ Reproduce the published OpsSatNet-base anomaly detector on the official OPSSAT-A
 
 ## Commands and observed checks
 
-On this computer, `C:\Users\aryan\AppData\Local\Programs\KiCad\10.0\bin\python.exe -m unittest discover -s tests -v` reported five tests: two passed and three model tests skipped because `torch` is absent. `python -m compileall -q src tests` and `git diff --check` passed. An independent arithmetic calculation returned 257,746 for base and 16,298 for tiny. These counts do not establish matching predictions or published F1.
+This laptop has an Intel i5-10210U (4 cores/8 threads), 8 GB RAM, and a GeForce MX250 (2 GB). The isolated CPU-only environment is under `iscas/work/sat-nerve-bench-venv/`; KiCad's Python installation was not changed. With that environment, `python -m unittest discover -s tests -v` passed all five tests. `scripts/smoke_train.py` passed on the audited local CSV. A separate two-epoch CPU benchmark of the full 1,594-segment training set, batch size 64 (25 batches/epoch), measured **13.272 and 12.941 seconds/epoch**, with data preparation taking 1.968 seconds. At this rate, 60 epochs project to about 13 minutes per seed and 65 minutes for five seeds, plus startup, final evaluation, and possible sustained thermal slowdown. This is a measured estimate, not a completed reproduction or published-F1 match. The benchmark did not use the GPU.
 
 On a training computer with Python 3.11+:
 
@@ -43,10 +43,8 @@ python -m unittest discover -s tests -v
 
 ## Unresolved issues and exact next steps
 
-1. Run all model tests with PyTorch 2.5.1 installed. Resolve any forward/backward failures and save the environment details.
-2. Run `python scripts/smoke_train.py` and inspect `results/smoke_train.json`. It must report two finite batch losses, changed model weights, 1,594 training segments, and zero test segments used. Do not use the official test partition to choose settings.
-3. Implement the paper training protocol (AdamW, batch 64, 60 epochs, cosine learning rate from 0.001, weight decay 0.0001, positive class weight about 4, dropout 0.2) with exact checkpoints and logs. Check the paper for all numeric details before claiming reproduction.
-4. Run the five predeclared seeds and evaluate the final epochs once on the untouched official test set. Save confusion matrices, F1, precision, recall, and per-channel errors. Compare the reported mean F1, but state any unresolved implementation differences.
-5. Only then create a validation split from training for the alarm improvement, keeping the original baseline under the same development protocol. Choose a chip-sized model and proceed to protection and hardware experiments.
+1. Implement the full paper training runner: AdamW, batch 64, 60 epochs, cosine learning rate from 0.001, weight decay 0.0001, positive class weight `1273/321`, dropout 0.2. Save config, final checkpoint, and epoch logs. Document the paper's unspecified cosine floor and preprocessing epsilon.
+2. Run the five predeclared seeds here or on a stronger computer and evaluate final epochs once on the untouched official test set at threshold 0.5. Save confusion matrices, F1, precision, recall, and per-channel errors. Compare the reported mean F1, but state any unresolved implementation differences.
+3. Only then create a validation split from training for the alarm improvement, keeping the original baseline under the same development protocol. Choose a chip-sized model and proceed to protection and hardware experiments.
 
 Primary paper: <https://www.mdpi.com/1424-8220/26/19/6126>. Dataset: <https://zenodo.org/records/15108715>. Contest: <https://smacd-conference.org/authors/open-source-design-challenge>.
