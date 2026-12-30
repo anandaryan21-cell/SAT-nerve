@@ -11,6 +11,7 @@ Open-source reproduction of OpsSatNet-base on OPSSAT-AD, followed by a hardware 
 - `scripts/download_data.py`: public Zenodo v2 download with checksum verification.
 - `scripts/check_dataset.py`: check the split against the paper.
 - `scripts/smoke_train.py`: two real-data optimizer steps on the official training partition, with a local JSON report; it does not evaluate the test partition.
+- `scripts/train_baseline.py`: fixed 60-epoch OpsSatNet-base run for the paper's five seeds, with live epoch progress, final-only test evaluation, checkpoints, and results.
 - `tests/`: focused input-pipeline tests.
 - `data/raw/`: local source files, excluded from Git.
 
@@ -37,6 +38,16 @@ python scripts/smoke_train.py
 ```
 
 The smoke check verifies the source checksum and official split, preprocesses the 1,594 training segments, runs two AdamW steps, and writes `results/smoke_train.json`. It does not use test samples for optimization or report test metrics. A passing smoke check is an integration check, not a reproduction of the published F1.
+
+## Full baseline run
+
+After the tests and smoke check pass, run this from the repository root in a PowerShell terminal:
+
+```powershell
+python -u scripts/train_baseline.py --csv '..\opssat_baseline\data\segments.csv' --device cpu --threads 4
+```
+
+The command prints one progress line per epoch for each of the five predeclared seeds. It trains on all 1,594 official training segments for 60 epochs per seed, then evaluates the 529 official test segments once per seed at threshold 0.5. It writes an ignored `results/opssatnet_base_<UTC time>/` directory containing the manifest, epoch logs, final checkpoints, test predictions, per-seed metrics, and summary. `--dry-run` does one training epoch for seed 42, evaluates no test data, and writes no checkpoint. The current implementation assumes cosine minimum learning rate zero and normalization epsilon `1e-8` because the paper does not specify those values.
 
 The `segments.csv` download is about 19 MB. Its Zenodo v2 MD5 is `72f109630abb933a386106897a631188`. Expected segment counts are 1,273 normal/321 anomalous in training and 416 normal/113 anomalous in test. The CSV's `anomaly` field is the binary target; `label` is a text field. Do not resplit the official test set.
 

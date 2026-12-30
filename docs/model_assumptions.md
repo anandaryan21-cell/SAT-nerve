@@ -14,6 +14,7 @@ Primary source: [Peng et al., *OpsSatNet*, Sensors 26(19), 6126 (2026)](https://
 - We use `Linear -> ReLU -> Dropout(0.2) -> Linear` for the classifier. The paper does not give the activation/dropout order, so matching the count does not validate this order.
 - We use default PyTorch BatchNorm1d settings unless author code shows otherwise. Running means/variances are buffers, not trainable parameters.
 - `preprocess.py` currently uses `epsilon=1e-8` because the published normalization equation does not give a numerical epsilon. This must be checked before claiming exact reproduction.
+- `scripts/train_baseline.py` uses PyTorch `CosineAnnealingLR(T_max=60, eta_min=0.0)` stepped after each epoch. The paper names a cosine schedule but does not state its minimum rate or step granularity; this is an explicit reproduction assumption.
 - `forward` returns logits for `BCEWithLogitsLoss`; `predict_proba` applies sigmoid. This is mathematically the paper's binary probability model, subject to numeric details.
 
 ## Parameter accounting

@@ -12,7 +12,8 @@ Reproduce the published OpsSatNet-base anomaly detector on the official OPSSAT-A
 - `src/sat_nerve/dataset.py` reads the official split and sensor type; `preprocess.py` resamples to 256 positions and normalizes each segment. `scripts/download_data.py` and `scripts/check_dataset.py` make the input check repeatable. The raw CSV stays out of Git.
 - `src/sat_nerve/model.py` independently implements the paper's base and tiny architectures. The base has 257,746 trainable parameters and tiny has 16,298 by independent formula. `docs/model_assumptions.md` records what is directly specified and what had to be inferred.
 - `scripts/smoke_train.py` prepares the verified official training data and checks two real-data optimizer steps. It passed on this computer with CPU-only PyTorch 2.5.1 and NumPy 1.26.4. Its batch losses were 1.071672 and 1.074667; the initial model weight changed.
-- All five tests passed in the isolated benchmark environment, including the three PyTorch model tests (parameter totals, forward/attention shapes, and backward gradients).
+- All seven tests passed in the isolated benchmark environment, including the three PyTorch model tests and two ranking-metric tests.
+- `scripts/train_baseline.py` now runs the paper's five seeds for 60 epochs each with live progress and final-only test evaluation. Its one-epoch `--dry-run` passed on the real training partition (loss 0.55336, 12.8 seconds); no official test data was evaluated in that check. Synthetic final-evaluation data exercised the metrics and prediction export path. The full run has not started.
 
 ## Important decisions
 
@@ -27,6 +28,7 @@ Reproduce the published OpsSatNet-base anomaly detector on the official OPSSAT-A
 - Updated `pyproject.toml` with the optional `train` dependency (`torch==2.5.1`) and updated `README.md` with the model status and commands.
 - Added this repository handoff so a Git clone contains the continuation guide.
 - Added `scripts/smoke_train.py` and its commands to `README.md` in the follow-up step.
+- Added `scripts/train_baseline.py`, `src/sat_nerve/metrics.py`, and `tests/test_metrics.py` for the full fixed-budget experiment, plus run instructions and the cosine-schedule assumption.
 
 ## Commands and observed checks
 
@@ -43,8 +45,8 @@ python -m unittest discover -s tests -v
 
 ## Unresolved issues and exact next steps
 
-1. Implement the full paper training runner: AdamW, batch 64, 60 epochs, cosine learning rate from 0.001, weight decay 0.0001, positive class weight `1273/321`, dropout 0.2. Save config, final checkpoint, and epoch logs. Document the paper's unspecified cosine floor and preprocessing epsilon.
-2. Run the five predeclared seeds here or on a stronger computer and evaluate final epochs once on the untouched official test set at threshold 0.5. Save confusion matrices, F1, precision, recall, and per-channel errors. Compare the reported mean F1, but state any unresolved implementation differences.
-3. Only then create a validation split from training for the alarm improvement, keeping the original baseline under the same development protocol. Choose a chip-sized model and proceed to protection and hardware experiments.
+1. In a VS Code PowerShell terminal, `cd 'C:\Users\aryan\OneDrive\Desktop\gobhi\smacd\SAT-nerve'`, then run `& 'C:\Users\aryan\OneDrive\Desktop\iscas\work\sat-nerve-bench-venv\Scripts\python.exe' -u scripts\train_baseline.py --csv '..\opssat_baseline\data\segments.csv' --device cpu --threads 4`. Keep the terminal running. It prints every epoch and saves each seed's final checkpoint and result under the printed `results/` directory.
+2. After completion, inspect `summary.json`, each `seed_*_result.json`, and false positive/false negative examples. Compare the reported mean F1, but state unresolved implementation differences. Do not modify architecture or threshold based on official test results; future improvement experiments need a training-derived validation split.
+3. Choose a chip-sized model and proceed to protection and hardware experiments only after baseline analysis.
 
 Primary paper: <https://www.mdpi.com/1424-8220/26/19/6126>. Dataset: <https://zenodo.org/records/15108715>. Contest: <https://smacd-conference.org/authors/open-source-design-challenge>.
