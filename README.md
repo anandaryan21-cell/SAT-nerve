@@ -1,6 +1,6 @@
 # SAT-nerve
 
-Open-source reproduction of OpsSatNet-base on OPSSAT-AD, followed by a hardware implementation and protection study for the SMACD 2027 Open-Source Design Challenge. **Current stage: verified data loading and first model implementation; no model has been trained.**
+Open-source reproduction of OpsSatNet-base on OPSSAT-AD, followed by a hardware implementation and protection study for the SMACD 2027 Open-Source Design Challenge. **Current stage: an independently audited five-seed, 60-epoch baseline run is complete; alarm improvements and chip hardware are proposals, not measured results.**
 
 ## Repository map
 
@@ -8,6 +8,8 @@ Open-source reproduction of OpsSatNet-base on OPSSAT-AD, followed by a hardware 
 - `src/sat_nerve/preprocess.py`: sample-index interpolation to 256 positions and instance normalization.
 - `src/sat_nerve/model.py`: independent PyTorch implementation of OpsSatNet-base and tiny.
 - `docs/model_assumptions.md`: paper details, parameter accounting, and explicit assumptions.
+- `docs/SAT-nerve_Guard_Paper_Architecture_and_Proposed_Chip.pdf`: published block diagram, proposed circuit, and next-step decision gates.
+- `docs/generate_guard_diagram.py`: editable ReportLab source for the diagram PDF.
 - `scripts/download_data.py`: public Zenodo v2 download with checksum verification.
 - `scripts/check_dataset.py`: check the split against the paper.
 - `scripts/smoke_train.py`: two real-data optimizer steps on the official training partition, with a local JSON report; it does not evaluate the test partition.
@@ -38,6 +40,10 @@ python scripts/smoke_train.py
 ```
 
 The smoke check verifies the source checksum and official split, preprocesses the 1,594 training segments, runs two AdamW steps, and writes `results/smoke_train.json`. It does not use test samples for optimization or report test metrics. A passing smoke check is an integration check, not a reproduction of the published F1.
+
+## Audited baseline status
+
+A supplied independent-review archive verified all five 60-epoch final checkpoints, 300 epoch logs, exact saved prediction reproduction, and recomputed metrics. Our mean F1 was **0.949464** (sample SD 0.009920), precision **0.952172**, recall **0.946903**, MCC **0.935828**, and ROC AUC **0.989717**. The paper reports F1 **0.960**, precision **0.978**, recall **0.943**, MCC **0.950**, and ROC AUC **0.989**. This establishes a complete independent run, not exact equivalence to the authors' unpublished implementation. The original run's terminal exit code was unavailable; artifact checks support completion. The next experiment must use a validation partition derived only from official training data, keeping the official test split out of model and threshold selection.
 
 ## Full baseline run
 

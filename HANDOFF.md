@@ -4,7 +4,7 @@ Updated: 2026-12-30.
 
 ## Goal and current stage
 
-Reproduce the published OpsSatNet-base anomaly detector on the official OPSSAT-AD v2 split, then test an alarm-quality improvement and build an open-source satellite telemetry monitoring chip. Later hardware comparisons will include unprotected, full TMR, selective protection, and selective protection with internal self-check. A two-step smoke run and two timed training epochs completed on CPU; their weights were discarded. No 60-epoch paper run or hardware build has been completed.
+Reproduce the published OpsSatNet-base anomaly detector on the official OPSSAT-AD v2 split, then test an alarm-quality improvement and build an open-source satellite telemetry monitoring chip. Later hardware comparisons will include unprotected, full TMR, selective protection, and selective protection with internal self-check. A later full five-seed, 60-epoch GPU experiment was completed and independently audited. Its mean F1 was 0.949464 versus the paper's 0.960. The author code is still unavailable, and no alarm-improvement or chip result has been produced. Older benchmark notes below describe the stage before this full run.
 
 ## What is complete
 
@@ -13,7 +13,7 @@ Reproduce the published OpsSatNet-base anomaly detector on the official OPSSAT-A
 - `src/sat_nerve/model.py` independently implements the paper's base and tiny architectures. The base has 257,746 trainable parameters and tiny has 16,298 by independent formula. `docs/model_assumptions.md` records what is directly specified and what had to be inferred.
 - `scripts/smoke_train.py` prepares the verified official training data and checks two real-data optimizer steps. It passed on this computer with CPU-only PyTorch 2.5.1 and NumPy 1.26.4. Its batch losses were 1.071672 and 1.074667; the initial model weight changed.
 - All seven tests passed in the isolated benchmark environment, including the three PyTorch model tests and two ranking-metric tests.
-- `scripts/train_baseline.py` now runs the paper's five seeds for 60 epochs each with live progress and final-only test evaluation. Its one-epoch `--dry-run` passed on the real training partition (loss 0.55336, 12.8 seconds); no official test data was evaluated in that check. Synthetic final-evaluation data exercised the metrics and prediction export path. The full run has not started.
+- `scripts/train_baseline.py` now runs the paper's five seeds for 60 epochs each with live progress and final-only test evaluation. Its one-epoch `--dry-run` passed on the real training partition (loss 0.55336, 12.8 seconds); no official test data was evaluated in that check. Synthetic final-evaluation data exercised the metrics and prediction export path. The later full run is complete.
 
 ## Important decisions
 
@@ -45,8 +45,9 @@ python -m unittest discover -s tests -v
 
 ## Unresolved issues and exact next steps
 
-1. In a VS Code PowerShell terminal, `cd 'C:\Users\aryan\OneDrive\Desktop\gobhi\smacd\SAT-nerve'`, then run `& 'C:\Users\aryan\OneDrive\Desktop\iscas\work\sat-nerve-bench-venv\Scripts\python.exe' -u scripts\train_baseline.py --csv '..\opssat_baseline\data\segments.csv' --device cpu --threads 4`. Keep the terminal running. It prints every epoch and saves each seed's final checkpoint and result under the printed `results/` directory.
-2. After completion, inspect `summary.json`, each `seed_*_result.json`, and false positive/false negative examples. Compare the reported mean F1, but state unresolved implementation differences. Do not modify architecture or threshold based on official test results; future improvement experiments need a training-derived validation split.
-3. Choose a chip-sized model and proceed to protection and hardware experiments only after baseline analysis.
+1. Keep the audited five-seed baseline and its assumptions frozen. If the authors provide code/configuration, check license and exact differences before attempting an unchanged-protocol rerun.
+2. Make a segment-level validation split solely from the official training partition. Inspect baseline false positives and false negatives by sensor/channel without choosing changes from the official test set.
+3. Implement and ablate candidate calibration and compact evidence verification on that validation split. Compare false alarms at matched recall, then choose a compact quantized detector for hardware.
+4. Implement selective protection and internal self-check in RTL; compare unprotected, full TMR, selective, and selective+self-check circuits. Measure physical area, timing, energy and injected-fault detection. See `docs/SAT-nerve_Guard_Paper_Architecture_and_Proposed_Chip.pdf` for the architecture and decision gates.
 
 Primary paper: <https://www.mdpi.com/1424-8220/26/19/6126>. Dataset: <https://zenodo.org/records/15108715>. Contest: <https://smacd-conference.org/authors/open-source-design-challenge>.
