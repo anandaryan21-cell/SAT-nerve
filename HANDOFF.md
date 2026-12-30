@@ -11,6 +11,7 @@ Reproduce the published OpsSatNet-base anomaly detector on the official OPSSAT-A
 - The official `segments.csv` was previously audited: 2,123 segments across nine channels; training 1,273 normal and 321 anomalous; test 416 normal and 113 anomalous. Its MD5 is `72f109630abb933a386106897a631188`. `anomaly`, not the text `label`, is the binary target.
 - `src/sat_nerve/dataset.py` reads the official split and sensor type; `preprocess.py` resamples to 256 positions and normalizes each segment. `scripts/download_data.py` and `scripts/check_dataset.py` make the input check repeatable. The raw CSV stays out of Git.
 - `src/sat_nerve/model.py` independently implements the paper's base and tiny architectures. The base has 257,746 trainable parameters and tiny has 16,298 by independent formula. `docs/model_assumptions.md` records what is directly specified and what had to be inferred.
+- `scripts/smoke_train.py` now prepares the verified official training data and checks two real-data optimizer steps. It has not been run because this computer lacks PyTorch. Its NumPy-only data preparation was checked on the downloaded CSV.
 - `tests/test_dataset.py` passed two tests on this computer. The three model tests in `tests/test_model.py` are present but skipped here because PyTorch is not installed. Thus the actual PyTorch parameter count, forward pass, and backward pass remain unverified until run on the training computer.
 
 ## Important decisions
@@ -25,6 +26,7 @@ Reproduce the published OpsSatNet-base anomaly detector on the official OPSSAT-A
 - Added `src/sat_nerve/model.py`, `tests/test_model.py`, and `docs/model_assumptions.md`.
 - Updated `pyproject.toml` with the optional `train` dependency (`torch==2.5.1`) and updated `README.md` with the model status and commands.
 - Added this repository handoff so a Git clone contains the continuation guide.
+- Added `scripts/smoke_train.py` and its commands to `README.md` in the follow-up step.
 
 ## Commands and observed checks
 
@@ -42,7 +44,7 @@ python -m unittest discover -s tests -v
 ## Unresolved issues and exact next steps
 
 1. Run all model tests with PyTorch 2.5.1 installed. Resolve any forward/backward failures and save the environment details.
-2. Make a short one-seed training smoke run on the official training partition, recording loss, class counts, preprocessing settings, and runtime. Do not use the official test partition to choose settings.
+2. Run `python scripts/smoke_train.py` and inspect `results/smoke_train.json`. It must report two finite batch losses, changed model weights, 1,594 training segments, and zero test segments used. Do not use the official test partition to choose settings.
 3. Implement the paper training protocol (AdamW, batch 64, 60 epochs, cosine learning rate from 0.001, weight decay 0.0001, positive class weight about 4, dropout 0.2) with exact checkpoints and logs. Check the paper for all numeric details before claiming reproduction.
 4. Run the five predeclared seeds and evaluate the final epochs once on the untouched official test set. Save confusion matrices, F1, precision, recall, and per-channel errors. Compare the reported mean F1, but state any unresolved implementation differences.
 5. Only then create a validation split from training for the alarm improvement, keeping the original baseline under the same development protocol. Choose a chip-sized model and proceed to protection and hardware experiments.
