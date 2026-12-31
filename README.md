@@ -79,3 +79,5 @@ The four recurring validation errors have been investigated. See [observations a
 [Generic auxiliary evidence detector](docs/auxiliary_evidence_report.md) uses waveform and timing features with fitting-only out-of-fold and channel-holdout checks.
 
 [External validation data and usage restrictions](docs/external_validation.md) records download status, sources and the requirement for approval before training on external datasets.
+
+[Extended-model independent review](docs/extended_model_validation_review.md) records the completed joint-model experiment and its measured benefits and limitations.

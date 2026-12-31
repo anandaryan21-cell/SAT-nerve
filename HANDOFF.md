@@ -61,3 +61,7 @@ The 15-feature linear auxiliary detector has completed fitting-only internal eva
 ## External datasets reserved for validation
 
 Read AGENTS.md and docs/external_validation.md. Explicit user approval is required before any training or fitted adaptation on ESA-ADB or SMAP, including files originally named train. SMAP is downloaded and hash-verified. ESA full archives are still downloading with resumable ranges. See ../external_validation/esa_adb_15237121/DOWNLOAD_PROGRESS.json and the final DOWNLOAD_MANIFEST.json. Training on either external dataset has not been authorized.
+
+## Extended model review
+
+The remote joint CNN/evidence experiment is complete and locally audited. See docs/extended_model_validation_review.md and docs/extended_model_local_audit.json. Mean validation F1 increased from 0.93030 to 0.94611, with all four persistent errors unresolved. Two seeds have lower F1. Extended source and weights remain in the reviewed ZIP pending integration. External datasets remain validation only.
