@@ -81,3 +81,5 @@ The four recurring validation errors have been investigated. See [observations a
 [External validation data and usage restrictions](docs/external_validation.md) records download status, sources and the requirement for approval before training on external datasets.
 
 [Extended-model independent review](docs/extended_model_validation_review.md) records the completed joint-model experiment and its measured benefits and limitations.
+
+[Model versions](docs/model_versions.md) identifies the original implementation and the separate proposed model, training entry points, checkpoints and next controlled experiments.
