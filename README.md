@@ -77,3 +77,5 @@ The four recurring validation errors have been investigated. See [observations a
 [Fitting-only bump study](docs/fitting_bump_report.md) compares local shape, physical rise time and raw amplitude across photodiode channels.
 
 [Generic auxiliary evidence detector](docs/auxiliary_evidence_report.md) uses waveform and timing features with fitting-only out-of-fold and channel-holdout checks.
+
+[External validation data and usage restrictions](docs/external_validation.md) records download status, sources and the requirement for approval before training on external datasets.

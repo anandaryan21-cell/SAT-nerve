@@ -57,3 +57,7 @@ Primary paper: <https://www.mdpi.com/1424-8220/26/19/6126>. Dataset: <https://ze
 ## Generic evidence experiment
 
 The 15-feature linear auxiliary detector has completed fitting-only internal evaluation. Five-fold F1 0.8828 and channel-holdout F1 0.8528. All ten tests passed. See docs/auxiliary_evidence_report.md. Combined CNN/verifier benefits require matched predictions from folds excluding each evaluated example. Generalization to external missions remains untested.
+
+## External datasets reserved for validation
+
+Read AGENTS.md and docs/external_validation.md. Explicit user approval is required before any training or fitted adaptation on ESA-ADB or SMAP, including files originally named train. SMAP is downloaded and hash-verified. ESA full archives are still downloading with resumable ranges. See ../external_validation/esa_adb_15237121/DOWNLOAD_PROGRESS.json and the final DOWNLOAD_MANIFEST.json. Training on either external dataset has not been authorized.
