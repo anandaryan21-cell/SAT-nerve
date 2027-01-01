@@ -83,3 +83,5 @@ The four recurring validation errors have been investigated. See [observations a
 [Extended-model independent review](docs/extended_model_validation_review.md) records the completed joint-model experiment and its measured benefits and limitations.
 
 [Model versions](docs/model_versions.md) identifies the original implementation and the separate proposed model, training entry points, checkpoints and next controlled experiments.
+
+[Agreed open-source implementation flow](docs/open_source_flow.md) governs future model, hardware and verification work, dependency licensing and reproducibility records.

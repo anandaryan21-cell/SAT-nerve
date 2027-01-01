@@ -1,6 +1,6 @@
 # SAT-nerve handoff
 
-Updated: 2027-01-01.
+Updated: 2027-01-02.
 
 ## Goal and current stage
 
@@ -65,3 +65,7 @@ Read AGENTS.md and docs/external_validation.md. Explicit user approval is requir
 ## Extended model review
 
 The remote joint CNN/evidence experiment is complete and locally audited. See docs/extended_model_validation_review.md and docs/extended_model_local_audit.json. Mean validation F1 increased from 0.93030 to 0.94611, with all four persistent errors unresolved. Two seeds have lower F1. The reviewed extended source is integrated as proposed_model.py and proposed_data.py with train_proposed_validation.py. Both sets of five checkpoints are preserved under separate ignored checkpoints directories. See docs/model_versions.md. Fifteen tests and checkpoint restoration checks passed. External datasets remain validation only.
+
+## Agreed open-source toolchain
+
+Apply docs/open_source_flow.md and AGENTS.md to all project tasks. The agreed flow covers Python/PyTorch/NumPy, SystemVerilog, Verilator/cocotb, Yosys, OpenROAD-flow-scripts, OpenSTA/OpenRCX, KLayout and the pinned IHP PDK. License/version checks include all supporting IP and libraries. Existing GPU runs use CUDA and require explicit disclosure. An open-source CPU reproduction path must be tested. Hardware stages and Make targets remain planned.
